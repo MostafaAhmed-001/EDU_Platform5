@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brain Boost MA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   PLATFORM VARIABLES
+══════════════════════════════════════ */
+:root{
+  --p:#1e40af;--ph:#2563eb;--pl:#dbeafe;
+  --acc:#f59e0b;--acc2:#10b981;
+  --bg:#f0f4ff;--surf:#fff;--surf2:#e8eeff;--surf3:#f8faff;
+  --txt:#0f172a;--txt2:#64748b;--bdr:#c7d7ff;
+  --sh:0 2px 20px rgba(30,64,175,.10);
+  --r:16px;--font:'Cairo',sans-serif;
+  --green:#16a34a;--red:#dc2626;--amber:#d97706;
+}
+body.dark{
+  --bg:#0d1117;--surf:#161b22;--surf2:#21262d;--surf3:#0d1117;
+  --txt:#e6edf3;--txt2:#8b949e;--bdr:#30363d;--pl:#1e3a5f;
+  --sh:0 2px 20px rgba(0,0,0,.5);--p:#3b82f6;--ph:#60a5fa;
+}
+
+/* ══════════════════════════════════════
+   CHEMISTRY VIEWER VARIABLES
+══════════════════════════════════════ */
+:root{
+  --chem-bg:#080810;--chem-sidebar:#0d0d18;--chem-card:#0f0f1e;
+  --chem-border:rgba(255,255,255,0.07);
+  --gold:#FFD700;--gold2:#FFA500;--cyan:#00D2FF;
+  --chem-red:#FF4D4D;--chem-green:#32DC78;
+  --purple-c:#B450FF;--orange-c:#FF8C00;
+  --chem-text:rgba(255,255,255,0.88);--chem-muted:rgba(255,255,255,0.38);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);min-height:100vh;transition:background .3s,color .3s}
+button,input,select,textarea{font-family:var(--font)}
+
+/* ══════════════════════════════════════
+   SCREENS
+══════════════════════════════════════ */
+.screen{display:none}
+.screen.on{display:flex}
+
+/* ══════════════════════════════════════
+   WELCOME
+══════════════════════════════════════ */
+#sc-welcome{
+  min-height:100vh;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(150deg,#0f2b7a 0%,#1e40af 45%,#0c4a6e 100%);
+  padding:40px 20px;text-align:center;position:relative;overflow:hidden;
+}
+#sc-welcome::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 20%,rgba(59,130,246,.25) 0%,transparent 60%),
+             radial-gradient(ellipse at 80% 80%,rgba(16,185,129,.15) 0%,transparent 55%);pointer-events:none}
+.wlc-logo{font-size:3.2rem;font-weight:900;color:#fff;position:relative}
+.wlc-logo span{color:var(--acc)}
+.wlc-tagline{color:rgba(255,255,255,.65);font-size:.95rem;margin:8px 0 36px;position:relative}
+.wlc-cards{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;position:relative}
+.wlc-card{width:200px;padding:28px 20px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(12px);color:#fff;cursor:pointer;transition:transform .2s,background .2s;text-align:center}
+.wlc-card:hover{transform:translateY(-6px);background:rgba(255,255,255,.18)}
+.wlc-card-icon{font-size:2.4rem;margin-bottom:10px}
+.wlc-card-title{font-size:1.05rem;font-weight:800}
+.wlc-card-sub{font-size:.78rem;opacity:.65;margin-top:4px}
+.wlc-admin-link{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:none;border:none;color:rgba(255,255,255,.3);font-family:var(--font);font-size:.75rem;cursor:pointer;text-decoration:underline}
+
+/* ══════════════════════════════════════
+   AUTH
+══════════════════════════════════════ */
+.auth-wrap{min-height:100vh;align-items:center;justify-content:center;padding:24px;background:linear-gradient(150deg,#0f2b7a,#1e40af,#0c4a6e)}
+.auth-card{background:rgba(255,255,255,.08);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:36px 32px;width:100%;max-width:480px;color:#fff;animation:slideUp .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.auth-title{font-size:1.55rem;font-weight:900;margin-bottom:4px}
+.auth-sub{opacity:.6;font-size:.85rem;margin-bottom:22px}
+.role-row{display:flex;background:rgba(255,255,255,.1);border-radius:11px;padding:3px;gap:3px;margin-bottom:18px}
+.role-tab{flex:1;padding:9px;border:none;border-radius:8px;background:transparent;color:rgba(255,255,255,.6);font-family:var(--font);font-size:.85rem;font-weight:700;transition:all .2s;cursor:pointer}
+.role-tab.on{background:#fff;color:#1e40af}
+.fi{margin-bottom:12px}
+.fi label{display:block;font-size:.76rem;font-weight:700;opacity:.65;margin-bottom:4px}
+.fi input,.fi select{width:100%;padding:11px 13px;border:1.5px solid rgba(255,255,255,.2);border-radius:10px;background:rgba(255,255,255,.1);color:#fff;font-family:var(--font);font-size:.88rem;outline:none;transition:border .2s;text-align:right}
+.fi input::placeholder{color:rgba(255,255,255,.35)}
+.fi input:focus,.fi select:focus{border-color:rgba(255,255,255,.5)}
+.fi select option{color:#0f172a;background:#fff}
+.fi-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.upload-box{border:2px dashed rgba(255,255,255,.3);border-radius:11px;padding:18px;text-align:center;cursor:pointer;transition:border .2s;font-size:.85rem;opacity:.75}
+.upload-box:hover{border-color:rgba(255,255,255,.6);opacity:1}
+.upload-box input{display:none}
+.id-preview{max-width:100%;max-height:120px;border-radius:8px;margin-top:10px;display:none}
+.auth-btn{width:100%;padding:13px;border:none;border-radius:11px;background:var(--acc);color:#0d2b6b;font-family:var(--font);font-size:.95rem;font-weight:900;margin-top:4px;cursor:pointer;transition:transform .15s,filter .15s}
+.auth-btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.auth-err{color:#fca5a5;font-size:.8rem;margin-top:8px;display:none}
+.auth-link{color:#fff;cursor:pointer;font-weight:700;text-decoration:underline;background:none;border:none;font-family:var(--font);font-size:.83rem;opacity:.65}
+.auth-footer{display:flex;justify-content:space-between;align-items:center;margin-top:14px;flex-wrap:wrap;gap:8px}
+.pending-notice{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.35);border-radius:11px;padding:16px;text-align:center;margin-top:12px;display:none}
+.pending-notice h3{font-size:1rem;margin-bottom:3px}
+.pending-notice p{font-size:.78rem;opacity:.7;line-height:1.6}
+
+/* ══════════════════════════════════════
+   APP SHELL
+══════════════════════════════════════ */
+#sc-app{min-height:100vh;flex-direction:column}
+.app-header{position:sticky;top:0;z-index:100;background:var(--surf);border-bottom:1.5px solid var(--bdr);height:60px;display:flex;align-items:center;padding:0 20px;gap:12px;box-shadow:var(--sh);transition:background .3s,border .3s}
+.hdr-logo{font-size:1.2rem;font-weight:900;color:var(--p);margin-right:auto}
+.hdr-logo span{color:var(--acc)}
+.hdr-btn{border:none;background:var(--surf2);border-radius:9px;padding:7px 11px;color:var(--txt);cursor:pointer;font-size:.95rem;transition:background .15s}
+.hdr-btn:hover{background:var(--bdr)}
+.user-chip{display:flex;align-items:center;gap:8px;padding:6px 13px;background:var(--p);color:#fff;border-radius:22px;font-size:.8rem;font-weight:700;cursor:pointer;border:none}
+.chip-role{font-size:.68rem;background:rgba(255,255,255,.2);padding:2px 8px;border-radius:8px}
+.app-body{display:flex;flex:1}
+
+/* SIDEBAR */
+.sidebar{width:230px;background:var(--surf);border-left:1.5px solid var(--bdr);padding:16px 10px;display:flex;flex-direction:column;gap:3px;height:calc(100vh - 60px);position:sticky;top:60px;overflow-y:auto;flex-shrink:0;transition:background .3s,border .3s}
+.sb-sec{font-size:.68rem;font-weight:900;color:var(--txt2);letter-spacing:1.2px;padding:10px 10px 4px;text-transform:uppercase}
+.nav{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:10px;border:none;background:transparent;color:var(--txt2);font-family:var(--font);font-size:.88rem;font-weight:700;width:100%;text-align:right;cursor:pointer;transition:all .2s}
+.nav:hover{background:var(--surf2);color:var(--txt)}
+.nav.on{background:var(--p);color:#fff}
+.nav .ic{font-size:.95rem;width:18px;text-align:center;flex-shrink:0}
+.nb{display:inline-flex;align-items:center;justify-content:center;min-width:17px;height:17px;border-radius:9px;background:var(--red);color:#fff;font-size:.63rem;font-weight:900;margin-right:auto;margin-left:2px}
+.sb-bottom{margin-top:auto;padding-top:12px;border-top:1.5px solid var(--bdr)}
+.sb-user-box{background:var(--surf2);border-radius:11px;padding:11px 13px;margin-bottom:8px;font-size:.82rem}
+.sb-uname{font-weight:800;margin-bottom:2px}
+.sb-uinfo{color:var(--txt2);font-size:.73rem;line-height:1.6}
+.logout-btn{width:100%;padding:8px;border:none;border-radius:9px;background:var(--red);color:#fff;font-family:var(--font);font-weight:800;font-size:.82rem;cursor:pointer}
+
+/* MAIN */
+.main{flex:1;padding:24px;overflow-x:hidden}
+.page{display:none;animation:fadeUp .28s ease}
+.page.on{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.pg-title{font-size:1.45rem;font-weight:900;margin-bottom:3px}
+.pg-sub{color:var(--txt2);font-size:.85rem;margin-bottom:20px}
+
+/* ══════════════════════════════════════
+   PLATFORM COMPONENTS
+══════════════════════════════════════ */
+.card{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);padding:20px;box-shadow:var(--sh);transition:background .3s,border .3s}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);padding:16px;text-align:center;box-shadow:var(--sh)}
+.stat-n{font-size:1.8rem;font-weight:900;color:var(--p)}
+.stat-l{font-size:.75rem;color:var(--txt2);font-weight:700;margin-top:2px}
+.ph-row{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+.subj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.subj-card{border-radius:var(--r);padding:22px 16px;color:#fff;border:none;text-align:center;cursor:pointer;transition:transform .18s,box-shadow .18s;font-family:var(--font)}
+.subj-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.sic{font-size:2rem;display:block;margin-bottom:7px}
+.snm{font-size:1rem;font-weight:800}
+.scnt{font-size:.73rem;opacity:.8;margin-top:3px}
+.sc1{background:linear-gradient(135deg,#4f46e5,#7c3aed)}
+.sc2{background:linear-gradient(135deg,#0369a1,#0891b2)}
+.sc3{background:linear-gradient(135deg,#16a34a,#15803d)}
+.sc4{background:linear-gradient(135deg,#d97706,#b45309)}
+.sc5{background:linear-gradient(135deg,#dc2626,#991b1b)}
+.sc6{background:linear-gradient(135deg,#7c3aed,#5b21b6)}
+.sum-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.sum-item{background:var(--surf);border:1.5px solid var(--bdr);border-radius:13px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:border-color .2s,transform .18s}
+.sum-item:hover{border-color:var(--p);transform:translateX(-2px)}
+.sum-dot{width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;background:var(--surf2)}
+.sum-info{flex:1;min-width:0}
+.sum-ttl{font-weight:700;font-size:.9rem;margin-bottom:2px}
+.sum-meta{font-size:.73rem;color:var(--txt2)}
+.sum-acts{display:flex;gap:5px;flex-shrink:0}
+.btn{padding:8px 16px;border:none;border-radius:9px;font-family:var(--font);font-size:.83rem;font-weight:700;cursor:pointer;transition:all .18s;display:inline-flex;align-items:center;gap:5px}
+.btn-sm{padding:5px 11px;font-size:.76rem;border-radius:7px}
+.btn-p{background:var(--p);color:#fff}.btn-p:hover{background:var(--ph)}
+.btn-ghost{background:var(--surf2);color:var(--txt)}.btn-ghost:hover{background:var(--bdr)}
+.btn-green{background:var(--green);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.fg{margin-bottom:12px}
+.fl{display:block;font-size:.78rem;font-weight:700;color:var(--txt2);margin-bottom:4px}
+.fi2,.fta,.fsl{width:100%;padding:10px 13px;border:1.5px solid var(--bdr);border-radius:10px;background:var(--surf2);color:var(--txt);font-family:var(--font);font-size:.88rem;outline:none;transition:border .2s;text-align:right}
+.fi2:focus,.fta:focus{border-color:var(--p)}
+.fta{height:100px;resize:vertical}
+.bdg{display:inline-block;padding:2px 9px;border-radius:18px;font-size:.7rem;font-weight:800}
+.bdg-pending{background:#fef3c7;color:#92400e}
+.bdg-approved{background:#d1fae5;color:#065f46}
+.bdg-rejected{background:#fee2e2;color:#991b1b}
+body.dark .bdg-pending{background:#451a03;color:#fcd34d}
+body.dark .bdg-approved{background:#022c22;color:#6ee7b7}
+body.dark .bdg-rejected{background:#450a0a;color:#fca5a5}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(5px);animation:fi .18s}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+.modal{background:var(--surf);border-radius:20px;padding:26px;width:90%;max-width:520px;max-height:88vh;overflow-y:auto;animation:slideUp .28s cubic-bezier(.34,1.56,.64,1)}
+.m-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.m-title{font-size:1.1rem;font-weight:800}
+.m-close{width:32px;height:32px;border:none;border-radius:8px;background:var(--surf2);color:var(--txt);cursor:pointer;font-size:.95rem;display:flex;align-items:center;justify-content:center}
+.m-body{font-size:.9rem;line-height:1.85;color:var(--txt2);white-space:pre-wrap}
+.m-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:14px;border-top:1.5px solid var(--bdr)}
+.chat-wrap{background:var(--surf);border:1.5px solid var(--bdr);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh)}
+.chat-area{height:360px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--surf3)}
+.msg-row{display:flex;gap:9px;align-items:flex-start}
+.msg-row.teacher{flex-direction:row-reverse}
+.msg-av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.88rem;flex-shrink:0;background:var(--surf2)}
+.msg-body{max-width:74%}
+.msg-name{font-size:.68rem;color:var(--txt2);margin-bottom:3px}
+.msg-row.teacher .msg-name{text-align:right}
+.msg-bubble{padding:9px 13px;border-radius:12px;font-size:.86rem;line-height:1.6}
+.msg-row.student .msg-bubble{background:var(--surf);border:1.5px solid var(--bdr);border-radius:12px 3px 12px 12px}
+.msg-row.teacher .msg-bubble{background:var(--p);color:#fff;border-radius:3px 12px 12px 12px}
+.teacher-tag{display:inline-block;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:5px;font-size:.65rem;font-weight:800;margin-right:3px}
+body.dark .teacher-tag{background:#14532d;color:#86efac}
+.msg-acts{display:flex;gap:3px;margin-top:3px}
+.msg-act{border:none;background:none;color:var(--txt2);font-size:.7rem;cursor:pointer;padding:2px 6px;border-radius:5px;font-family:var(--font)}
+.msg-act:hover{background:var(--surf2)}
+.msg-row.teacher .msg-act{color:rgba(255,255,255,.6)}
+.chat-input-box{display:flex;gap:8px;padding:12px 16px;border-top:1.5px solid var(--bdr);background:var(--surf)}
+.back-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border:none;background:var(--surf2);border-radius:9px;font-family:var(--font);font-weight:700;font-size:.85rem;color:var(--txt);cursor:pointer;margin-bottom:16px}
+.empty{text-align:center;padding:44px 20px;color:var(--txt2)}
+.empty-ic{font-size:2.6rem;margin-bottom:8px}
+.admin-wrap{min-height:100vh;flex-direction:column;background:var(--bg)}
+.admin-header{background:var(--p);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:50}
+.admin-header h1{font-size:1.1rem;font-weight:900}
+.admin-body{padding:24px;max-width:1050px;margin:0 auto;width:100%}
+.admin-tabs{display:flex;gap:3px;background:var(--surf2);padding:3px;border-radius:11px;margin-bottom:20px;flex-wrap:wrap}
+.atab-btn{flex:1;min-width:130px;padding:8px;border:none;border-radius:8px;background:transparent;color:var(--txt2);font-family:var(--font);font-size:.82rem;font-weight:700;cursor:pointer;transition:all .18s;display:flex;align-items:center;justify-content:center;gap:4px}
+.atab-btn.on{background:var(--p);color:#fff}
+.atab{display:none}.atab.on{display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:.82rem}
+.tbl th{padding:9px 11px;text-align:right;font-weight:800;color:var(--txt2);border-bottom:2px solid var(--bdr)}
+.tbl td{padding:9px 11px;border-bottom:1px solid var(--bdr);vertical-align:middle}
+.tbl tr:hover td{background:var(--surf2)}
+.id-thumb{width:44px;height:33px;border-radius:5px;object-fit:cover;border:1px solid var(--bdr);cursor:pointer}
+.pcard{background:var(--surf);border:1.5px solid var(--bdr);border-radius:13px;padding:14px 16px;margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.pcard-info{flex:1}
+.pcard-name{font-weight:800;font-size:.9rem;margin-bottom:2px}
+.pcard-meta{font-size:.75rem;color:var(--txt2);line-height:1.7}
+.pcard-acts{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+
+/* ══════════════════════════════════════
+   CHEMISTRY VIEWER OVERLAY
+══════════════════════════════════════ */
+#chem-viewer{
+  position:fixed;inset:0;z-index:300;
+  background:var(--chem-bg);
+  display:none;
+  flex-direction:row;
+  animation:chemIn .3s ease;
+}
+#chem-viewer.on{display:flex}
+@keyframes chemIn{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
+
+/* Close bar */
+.chem-topbar{
+  position:absolute;top:0;left:0;right:0;height:48px;
+  background:rgba(13,13,24,.95);border-bottom:1px solid var(--chem-border);
+  display:flex;align-items:center;padding:0 16px;gap:12px;z-index:10;
+}
+.chem-topbar-title{
+  font-size:.9rem;font-weight:800;color:var(--gold);
+  text-shadow:0 0 16px rgba(255,215,0,.4);
+}
+.chem-close{
+  margin-right:auto;display:flex;align-items:center;gap:7px;
+  padding:7px 14px;border:1px solid rgba(255,255,255,.15);border-radius:8px;
+  background:rgba(255,255,255,.06);color:rgba(255,255,255,.75);
+  font-family:var(--font);font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:all .2s;
+}
+.chem-close:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* Chemistry sidebar */
+.chem-sidebar{
+  width:220px;min-width:220px;
+  background:var(--chem-sidebar);border-left:1px solid var(--chem-border);
+  display:flex;flex-direction:column;height:100vh;overflow-y:auto;
+  padding-top:48px;
+}
+.chem-sidebar-logo{padding:18px 16px 12px;border-bottom:1px solid var(--chem-border);text-align:center}
+.chem-sidebar-logo .logo-formula{font-size:1.4rem;font-weight:900;color:var(--gold);text-shadow:0 0 20px rgba(255,215,0,.5);letter-spacing:2px}
+.chem-sidebar-logo p{font-size:.65rem;color:var(--chem-muted);margin-top:3px;letter-spacing:1px}
+.chem-sec-label{font-size:.58rem;color:var(--chem-muted);letter-spacing:2px;text-transform:uppercase;padding:12px 16px 5px}
+.chem-nav{display:flex;align-items:center;gap:10px;padding:10px 16px;cursor:pointer;font-size:.83rem;color:var(--chem-muted);position:relative;border-right:3px solid transparent;transition:all .2s;font-family:var(--font);border:none;background:transparent;width:100%;text-align:right}
+.chem-nav:hover{background:rgba(255,255,255,.04);color:var(--chem-text)}
+.chem-nav.active{background:rgba(255,215,0,.07);color:var(--gold);border-right-color:var(--gold)}
+.chem-nav .cna-icon{font-size:1.05rem;width:20px;text-align:center}
+.chem-nav .cna-badge{margin-right:auto;font-size:.57rem;background:rgba(255,215,0,.15);color:var(--gold);padding:2px 7px;border-radius:10px;border:1px solid rgba(255,215,0,.25)}
+.chem-nav.disabled{opacity:.3;cursor:not-allowed}
+
+/* Chemistry main */
+.chem-main{
+  flex:1;overflow-y:auto;padding:68px 26px 50px;
+  position:relative;
+}
+.chem-main::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 40% at 70% 20%,rgba(255,215,0,.04) 0%,transparent 60%),radial-gradient(ellipse 50% 50% at 30% 80%,rgba(0,210,255,.03) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+/* Chemistry pages */
+.chem-page{display:none;position:relative;z-index:1;animation:chemFade .35s ease}
+.chem-page.active{display:block}
+@keyframes chemFade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.chem-page-header{margin-bottom:26px}
+.chem-page-header h1{font-family:'Amiri',serif;font-size:clamp(1.4rem,3vw,2rem);color:var(--gold);text-shadow:0 0 30px rgba(255,215,0,.3)}
+.chem-page-header p{font-size:.8rem;color:var(--chem-muted);margin-top:4px}
+
+/* Chemistry cards */
+.chem-cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.chem-card{background:var(--chem-card);border-radius:16px;padding:18px;border:1.5px solid var(--chem-border);transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+.chem-card:hover{transform:translateY(-4px)}
+.chem-card::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;border-radius:0 16px 0 80px;opacity:.06}
+.cc-gold{border-color:rgba(255,215,0,.3);box-shadow:0 4px 24px rgba(255,215,0,.07)}.cc-gold:hover{border-color:rgba(255,215,0,.6);box-shadow:0 8px 40px rgba(255,215,0,.18)}.cc-gold::before{background:var(--gold)}.cc-gold .cc-title{color:var(--gold)}.cc-gold .cc-tag{background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.25)}.cc-gold .eq-box{border-right:3px solid var(--gold);background:rgba(255,215,0,.05)}
+.cc-cyan{border-color:rgba(0,210,255,.25);box-shadow:0 4px 24px rgba(0,210,255,.05)}.cc-cyan:hover{border-color:rgba(0,210,255,.5);box-shadow:0 8px 40px rgba(0,210,255,.15)}.cc-cyan::before{background:var(--cyan)}.cc-cyan .cc-title{color:var(--cyan)}.cc-cyan .cc-tag{background:rgba(0,210,255,.1);color:var(--cyan);border:1px solid rgba(0,210,255,.25)}.cc-cyan .eq-box{border-right:3px solid var(--cyan);background:rgba(0,210,255,.04)}
+.cc-cred{border-color:rgba(255,77,77,.25)}.cc-cred:hover{border-color:rgba(255,77,77,.5);box-shadow:0 8px 40px rgba(255,77,77,.15)}.cc-cred::before{background:var(--chem-red)}.cc-cred .cc-title{color:var(--chem-red)}.cc-cred .cc-tag{background:rgba(255,77,77,.1);color:var(--chem-red);border:1px solid rgba(255,77,77,.25)}.cc-cred .eq-box{border-right:3px solid var(--chem-red);background:rgba(255,77,77,.04)}
+.cc-cgreen{border-color:rgba(50,220,120,.25)}.cc-cgreen:hover{border-color:rgba(50,220,120,.5);box-shadow:0 8px 40px rgba(50,220,120,.15)}.cc-cgreen::before{background:var(--chem-green)}.cc-cgreen .cc-title{color:var(--chem-green)}.cc-cgreen .cc-tag{background:rgba(50,220,120,.1);color:var(--chem-green);border:1px solid rgba(50,220,120,.25)}.cc-cgreen .eq-box{border-right:3px solid var(--chem-green);background:rgba(50,220,120,.04)}
+.cc-cpurple{border-color:rgba(180,80,255,.25)}.cc-cpurple:hover{border-color:rgba(180,80,255,.5);box-shadow:0 8px 40px rgba(180,80,255,.15)}.cc-cpurple::before{background:var(--purple-c)}.cc-cpurple .cc-title{color:var(--purple-c)}.cc-cpurple .cc-tag{background:rgba(180,80,255,.1);color:var(--purple-c);border:1px solid rgba(180,80,255,.25)}.cc-cpurple .eq-box{border-right:3px solid var(--purple-c);background:rgba(180,80,255,.04)}
+.cc-corange{border-color:rgba(255,140,0,.25)}.cc-corange:hover{border-color:rgba(255,140,0,.5);box-shadow:0 8px 40px rgba(255,140,0,.15)}.cc-corange::before{background:var(--orange-c)}.cc-corange .cc-title{color:var(--orange-c)}.cc-corange .cc-tag{background:rgba(255,140,0,.1);color:var(--orange-c);border:1px solid rgba(255,140,0,.25)}.cc-corange .eq-box{border-right:3px solid var(--orange-c);background:rgba(255,140,0,.04)}
+.cc-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cc-icon{font-size:1.5rem}
+.cc-title{font-size:1rem;font-weight:700;line-height:1.3}
+.cc-title span{display:block;font-size:.67rem;color:var(--chem-muted);font-weight:400;margin-top:1px}
+.cc-tag{display:inline-block;font-size:.64rem;padding:3px 10px;border-radius:20px;font-weight:600;margin-bottom:10px}
+.eq-box{border-radius:8px;padding:10px 12px;margin:8px 0;direction:ltr;text-align:left;font-family:'Courier New',monospace;font-size:.78rem;color:rgba(255,255,255,.82);line-height:1.7}
+.eq-box .cond{display:block;text-align:center;font-size:.65rem;color:var(--chem-muted);margin:2px 0}
+.chem-note{font-size:.7rem;color:var(--chem-muted);margin-top:8px;padding-top:8px;border-top:1px solid var(--chem-border);line-height:1.55}
+.product-pill{display:inline-block;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:3px 10px;font-size:.7rem;color:rgba(255,255,255,.7);margin-top:6px}
+.product-pill strong{color:#fff}
+
+/* Functional groups table */
+.fg-table{width:100%;border-collapse:collapse;font-size:.81rem}
+.fg-table th{background:rgba(255,215,0,.08);color:var(--gold);padding:10px 13px;text-align:right;font-weight:700;border-bottom:2px solid rgba(255,215,0,.2)}
+.fg-table td{padding:10px 13px;border-bottom:1px solid var(--chem-border);vertical-align:middle;color:var(--chem-text)}
+.fg-table tr:hover td{background:rgba(255,255,255,.025)}
+.fg-formula{font-family:'Courier New',monospace;font-size:.83rem;color:var(--cyan);direction:ltr;text-align:left}
+.fg-badge{display:inline-block;padding:2px 9px;border-radius:12px;font-size:.63rem;font-weight:700}
+.tip-banner{background:linear-gradient(135deg,rgba(0,210,255,.07),rgba(180,80,255,.07));border:1px solid rgba(0,210,255,.2);border-radius:12px;padding:13px 17px;font-size:.79rem;color:rgba(255,255,255,.75);margin-bottom:22px;line-height:1.6;display:flex;gap:12px;align-items:flex-start}
+.tip-banner .tip-icon{font-size:1.25rem;flex-shrink:0}
+
+/* Isomers */
+.iso-section{margin-bottom:30px}
+.iso-section h2{font-size:1.05rem;color:var(--cyan);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.iso-section h2::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(0,210,255,.3),transparent)}
+.iso-intro{font-size:.79rem;color:var(--chem-muted);margin-bottom:13px;line-height:1.6;background:rgba(0,210,255,.04);border-right:3px solid var(--cyan);padding:10px 13px;border-radius:0 8px 8px 0}
+.iso-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.iso-card{background:var(--chem-card);border:1.5px solid var(--chem-border);border-radius:14px;padding:15px;transition:transform .2s,border-color .2s}
+.iso-card:hover{transform:translateY(-3px)}
+.iso-card h3{font-size:.86rem;font-weight:700;margin-bottom:5px}
+.iso-card p{font-size:.74rem;color:var(--chem-muted);line-height:1.55;margin-bottom:9px}
+.iso-example{background:rgba(255,255,255,.04);border-radius:8px;padding:8px 11px;direction:ltr;text-align:left;font-family:'Courier New',monospace;font-size:.74rem;color:rgba(255,255,255,.75);line-height:1.6}
+.iso-tip{margin-top:11px;font-size:.71rem;background:rgba(255,215,0,.07);border:1px solid rgba(255,215,0,.18);color:rgba(255,215,0,.85);border-radius:8px;padding:7px 11px;line-height:1.5}
+.section-divider{height:1px;background:linear-gradient(90deg,transparent,var(--chem-border),transparent);margin:26px 0}
+
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:10px}
+
+@media(max-width:680px){
+  .sidebar{display:none}.main{padding:16px}
+  .fi-row{grid-template-columns:1fr}
+  .chem-sidebar{width:180px;min-width:180px}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ WELCOME ══ -->
+<div id="sc-welcome" class="screen on">
+  <div class="wlc-logo">Brain Boost <span>MA</span></div>
+  <div class="wlc-tagline">منصتك التعليمية للثانوية العامة 📚</div>
+  <div class="wlc-cards">
+    <div class="wlc-card" onclick="showScreen('sc-login')">
+      <div class="wlc-card-icon">🔑</div>
+      <div class="wlc-card-title">تسجيل الدخول</div>
+      <div class="wlc-card-sub">لو عندك حساب</div>
+    </div>
+    <div class="wlc-card" onclick="showScreen('sc-register')">
+      <div class="wlc-card-icon">📝</div>
+      <div class="wlc-card-title">إنشاء حساب</div>
+      <div class="wlc-card-sub">للطلاب والمدرسين الجدد</div>
+    </div>
+  </div>
+  <button class="wlc-admin-link" onclick="showScreen('sc-admin-login')">دخول الأدمن</button>
+</div>
+
+<!-- ══ LOGIN ══ -->
+<div id="sc-login" class="screen auth-wrap">
+  <div class="auth-card">
+    <div class="auth-title">أهلاً بيك 👋</div>
+    <div class="auth-sub">سجّل دخولك للمتابعة</div>
+    <div class="fi"><label>الاسم الكامل</label><input id="l-name" placeholder="نفس الاسم اللي سجّلت بيه" /></div>
+    <div class="fi"><label>رقم الهاتف</label><input id="l-phone" placeholder="01xxxxxxxxx" type="tel" /></div>
+    <div class="auth-err" id="l-err">❌ بيانات غلط أو الحساب لسه تحت المراجعة</div>
+    <button class="auth-btn" onclick="doLogin()">دخول ←</button>
+    <div class="auth-footer">
+      <button class="auth-link" onclick="showScreen('sc-welcome')">← رجوع</button>
+      <button class="auth-link" onclick="showScreen('sc-register')">إنشاء حساب جديد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ REGISTER ══ -->
+<div id="sc-register" class="screen auth-wrap">
+  <div class="auth-card">
+    <div class="auth-title">إنشاء حساب 📝</div>
+    <div class="auth-sub">اختار دورك واملا بياناتك</div>
+    <div class="role-row">
+      <button class="role-tab on" onclick="setRole('student',this)">👨‍🎓 طالب</button>
+      <button class="role-tab" onclick="setRole('teacher',this)">👩‍🏫 مدرس</button>
+    </div>
+    <div class="fi-row">
+      <div class="fi"><label>الاسم الكامل</label><input id="r-name" placeholder="الاسم الرباعي" /></div>
+      <div class="fi"><label>رقم الهاتف</label><input id="r-phone" placeholder="01xxxxxxxxx" type="tel" /></div>
+    </div>
+    <div id="r-stu">
+      <div class="fi-row">
+        <div class="fi"><label>الصف الدراسي</label>
+          <select id="r-grade"><option value="">اختار الصف</option>
+            <option>الأول الثانوي</option><option>الثاني الثانوي</option><option>الثالث الثانوي</option>
+          </select>
+        </div>
+        <div class="fi"><label>الشعبة</label>
+          <select id="r-section"><option value="">اختار الشعبة</option>
+            <option>علمي علوم</option><option>علمي رياضة</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div id="r-tch" style="display:none">
+      <div class="fi"><label>المادة التي تدرّسها</label>
+        <select id="r-tsubj"><option value="">اختار المادة</option>
+          <option>الكيمياء</option><option>الفيزياء</option><option>الأحياء</option>
+          <option>الرياضيات</option><option>اللغة الإنجليزية</option><option>اللغة العربية</option>
+        </select>
+      </div>
+    </div>
+    <div class="fi">
+      <label>📷 صورة بطاقة الهوية (إجباري)</label>
+      <div class="upload-box" onclick="document.getElementById('r-id').click()">
+        <div>اضغط لرفع صورة البطاقة</div>
+        <div style="font-size:.72rem;margin-top:3px;opacity:.6">JPG / PNG</div>
+        <input type="file" id="r-id" accept="image/*" onchange="previewId(this)" />
+        <img class="id-preview" id="r-id-prev" />
+      </div>
+    </div>
+    <div class="auth-err" id="r-err"></div>
+    <button class="auth-btn" onclick="doRegister()">إرسال الطلب ←</button>
+    <div class="pending-notice" id="reg-ok"><h3>⏳ تم إرسال طلبك!</h3><p>هيتم مراجعة بياناتك من الأدمن.<br>هتقدر تدخل بعد الموافقة.</p></div>
+    <div class="auth-footer"><button class="auth-link" onclick="showScreen('sc-welcome')">← رجوع</button></div>
+  </div>
+</div>
+
+<!-- ══ ADMIN LOGIN ══ -->
+<div id="sc-admin-login" class="screen auth-wrap">
+  <div class="auth-card">
+    <div class="auth-title">🛡️ لوحة التحكم</div>
+    <div class="auth-sub">صاحب الموقع فقط</div>
+    <div class="fi"><label>كلمة مرور الأدمن</label><input id="adm-pass" type="password" placeholder="••••••••" /></div>
+    <div class="auth-err" id="adm-err">❌ كلمة المرور غلط</div>
+    <button class="auth-btn" onclick="doAdminLogin()">دخول ←</button>
+    <div class="auth-footer"><button class="auth-link" onclick="showScreen('sc-welcome')">← رجوع</button></div>
+  </div>
+</div>
+
+<!-- ══ APP ══ -->
+<div id="sc-app" class="screen" style="flex-direction:column">
+  <header class="app-header">
+    <div class="hdr-logo">Brain Boost <span>MA</span></div>
+    <button class="hdr-btn" onclick="toggleTheme()">🌙</button>
+    <button class="user-chip" onclick="doLogout()">
+      <span id="hdr-name">—</span>
+      <span class="chip-role" id="hdr-role">—</span>
+      <span>⏻</span>
+    </button>
+  </header>
+  <div class="app-body">
+    <nav class="sidebar">
+      <button class="nav on" onclick="showPage('home')"><span class="ic">🏠</span>الرئيسية</button>
+      <button class="nav" onclick="showPage('subjects')"><span class="ic">📚</span>المواد</button>
+      <button class="nav" onclick="showPage('forum')"><span class="ic">💬</span>المنتدى</button>
+      <div class="sb-sec">أخرى</div>
+      <button class="nav" onclick="showPage('contact')"><span class="ic">📩</span>التواصل</button>
+      <div class="sb-bottom">
+        <div class="sb-user-box">
+          <div class="sb-uname" id="sb-name">—</div>
+          <div class="sb-uinfo" id="sb-info">—</div>
+        </div>
+        <button class="logout-btn" onclick="doLogout()">⏻ خروج</button>
+      </div>
+    </nav>
+
+    <main class="main">
+
+      <!-- HOME -->
+      <div class="page on" id="page-home">
+        <div class="ph-row">
+          <div><div class="pg-title" id="home-hello">أهلاً 👋</div><div class="pg-sub">إيه اللي هتعمله النهارده؟</div></div>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><div class="stat-n" id="st-sums">0</div><div class="stat-l">تلخيص</div></div>
+          <div class="stat"><div class="stat-n">6</div><div class="stat-l">مادة</div></div>
+          <div class="stat"><div class="stat-n" id="st-msgs">0</div><div class="stat-l">رسالة</div></div>
+        </div>
+        <div class="card">
+          <div style="font-weight:800;font-size:1rem;margin-bottom:14px">🎯 اختار مادة</div>
+          <div class="subj-grid" id="home-grid"></div>
+        </div>
+      </div>
+
+      <!-- SUBJECTS -->
+      <div class="page" id="page-subjects">
+        <div id="sv-list">
+          <div class="pg-title">📚 المواد الدراسية</div>
+          <div class="pg-sub">اختار المادة عشان تشوف التلخيصات</div>
+          <div class="subj-grid" id="subj-grid"></div>
+        </div>
+        <div id="sv-detail" style="display:none">
+          <button class="back-btn" onclick="backSubjs()">← رجوع</button>
+          <div class="ph-row">
+            <div><div class="pg-title" id="sd-title">—</div><div class="pg-sub" id="sd-sub">—</div></div>
+            <button class="btn btn-p" id="btn-add-sum" style="display:none" onclick="openAddSum()">+ إضافة تلخيص</button>
+          </div>
+          <div id="sum-list-el"></div>
+        </div>
+      </div>
+
+      <!-- FORUM -->
+      <div class="page" id="page-forum">
+        <div class="pg-title">💬 المنتدى العام</div>
+        <div class="pg-sub">الطلاب يسألوا والمدرسين يردوا</div>
+        <div class="chat-wrap">
+          <div class="chat-area" id="chat-area"></div>
+          <div class="chat-input-box">
+            <input class="fi2" id="chat-inp" placeholder="اكتب رسالتك..." style="flex:1" onkeypress="if(event.key==='Enter')sendMsg()" />
+            <button class="btn btn-p" onclick="sendMsg()">إرسال →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="page" id="page-contact">
+        <div class="pg-title">📩 تواصل معنا</div>
+        <div class="pg-sub">أي استفسار إحنا هنا</div>
+        <div class="card" style="max-width:460px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:12px;background:var(--surf2);padding:13px;border-radius:11px">
+              <div style="width:40px;height:40px;border-radius:9px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem">👨‍💻</div>
+              <div><div style="font-weight:800;font-size:.9rem">المطوّر</div><div style="color:var(--txt2);font-size:.82rem">Mostafa Ahmed</div></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;background:var(--surf2);padding:13px;border-radius:11px">
+              <div style="width:40px;height:40px;border-radius:9px;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.1rem">✉️</div>
+              <div><div style="font-weight:800;font-size:.9rem">البريد</div><div style="color:var(--txt2);font-size:.82rem">mostafaahmedaa2008@gmail.com</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ══ ADMIN ══ -->
+<div id="sc-admin" class="screen admin-wrap">
+  <div class="admin-header">
+    <h1>🛡️ لوحة تحكم Brain Boost MA</h1>
+    <div style="margin-right:auto;display:flex;gap:8px">
+      <button class="btn btn-ghost" onclick="toggleTheme()">🌙</button>
+      <button class="btn btn-ghost" onclick="showScreen('sc-welcome')">خروج ⏻</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-tabs">
+      <button class="atab-btn on" onclick="openAdminTab('pending-reg',this)">⏳ طلبات التسجيل <span class="nb" id="nb-reg">0</span></button>
+      <button class="atab-btn" onclick="openAdminTab('all-users',this)">👥 المستخدمين</button>
+      <button class="atab-btn" onclick="openAdminTab('pending-sums',this)">📄 تلخيصات <span class="nb" id="nb-sums">0</span></button>
+      <button class="atab-btn" onclick="openAdminTab('forum-adm',this)">💬 المنتدى</button>
+    </div>
+    <div id="atab-pending-reg" class="atab on"><div id="reg-list"></div></div>
+    <div id="atab-all-users" class="atab"><div id="all-list"></div></div>
+    <div id="atab-pending-sums" class="atab"><div id="psums-list"></div></div>
+    <div id="atab-forum-adm" class="atab"><div id="fadm-list"></div></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     CHEMISTRY VIEWER (full-screen overlay)
+══════════════════════════════════════ -->
+<div id="chem-viewer">
+  <!-- Top bar -->
+  <div class="chem-topbar">
+    <span style="font-size:1.2rem">🧪</span>
+    <span class="chem-topbar-title">الكيمياء — مراجعة شاملة</span>
+    <button class="chem-close" onclick="closeChemViewer()">← رجوع للمنصة</button>
+  </div>
+
+  <!-- Chemistry sidebar -->
+  <nav class="chem-sidebar">
+    <div class="chem-sidebar-logo">
+      <div class="logo-formula">⚗ كيمياء</div>
+      <p>ثانوية عامة — عضوية</p>
+    </div>
+    <div class="chem-sec-label">المواضيع</div>
+    <button class="chem-nav active" onclick="showChemPage('h2so4',this)">
+      <span class="cna-icon">🧪</span>تفاعلات H₂SO₄<span class="cna-badge">6</span>
+    </button>
+    <button class="chem-nav" onclick="showChemPage('groups',this)">
+      <span class="cna-icon">🔗</span>المجموعات الوظيفية<span class="cna-badge">8</span>
+    </button>
+    <button class="chem-nav" onclick="showChemPage('isomers',this)">
+      <span class="cna-icon">🔄</span>الأيزوميرات<span class="cna-badge">4</span>
+    </button>
+    <div class="chem-sec-label" style="margin-top:auto;padding-top:18px">قريباً</div>
+    <button class="chem-nav disabled" disabled><span class="cna-icon">⛓</span>تفاعلات HCl / HBr</button>
+    <button class="chem-nav disabled" disabled><span class="cna-icon">📊</span>خصائص المركبات</button>
+  </nav>
+
+  <!-- Chemistry main content -->
+  <div class="chem-main">
+
+    <!-- ═ H2SO4 ═ -->
+    <div class="chem-page active" id="chem-h2so4">
+      <div class="chem-page-header">
+        <h1>تفاعلات H₂SO₄ في الكيمياء العضوية</h1>
+        <p>منهج الثانوية العامة — ٦ تفاعلات أساسية</p>
+      </div>
+      <div class="chem-cards-grid">
+        <div class="chem-card cc-gold">
+          <div class="cc-header"><div class="cc-icon">🔗</div><div class="cc-title">الأسترة<span>Esterification</span></div></div>
+          <div class="cc-tag">حفاز + مزيل ماء</div>
+          <div class="eq-box">R-COOH + HO-R'<span class="cond">H₂SO₄ مركز / تسخين</span>R-COO-R' + H₂O</div>
+          <div class="product-pill">الناتج: <strong>إستر + ماء</strong></div>
+          <div class="chem-note">⚡ تفاعل انعكاسي • مثال: حمض الأسيتيك + إيثانول ← خل الإيثيل</div>
+        </div>
+        <div class="chem-card cc-cyan">
+          <div class="cc-header"><div class="cc-icon">⚡</div><div class="cc-title">الإضافة للألكينات<span>Electrophilic Addition</span></div></div>
+          <div class="cc-tag">80°م — مركز</div>
+          <div class="eq-box">R-CH=CH₂ + H₂SO₄<span class="cond">80°م</span>R-CH(OSO₃H)-CH₃<span class="cond">+ H₂O / تسخين</span>كحول + H₂SO₄</div>
+          <div class="product-pill">الناتج: <strong>كبريتات ألكيل هيدروجينية ← كحول</strong></div>
+          <div class="chem-note">⚡ يتبع قاعدة ماركوفنيكوف</div>
+        </div>
+        <div class="chem-card cc-cred">
+          <div class="cc-header"><div class="cc-icon">🧪</div><div class="cc-title">السلفنة<span>Sulfonation</span></div></div>
+          <div class="cc-tag">إحلال على البنزين</div>
+          <div class="eq-box">C₆H₆ + H₂SO₄ (مدخن)<span class="cond">SO₃ / تسخين</span>C₆H₅-SO₃H + H₂O</div>
+          <div class="product-pill">الناتج: <strong>حمض البنزين سلفونيك</strong></div>
+          <div class="chem-note">⚡ تفاعل انعكاسي — بخار ماء يُعيده • أساس المنظفات</div>
+        </div>
+        <div class="chem-card cc-cgreen">
+          <div class="cc-header"><div class="cc-icon">💥</div><div class="cc-title">النترة — حفاز<span>Nitration Catalyst</span></div></div>
+          <div class="cc-tag">يولّد NO₂⁺</div>
+          <div class="eq-box">HNO₃ + H₂SO₄<span class="cond">→ NO₂⁺ + HSO₄⁻ + H₂O</span>C₆H₆ + NO₂⁺ → C₆H₅NO₂</div>
+          <div class="product-pill">الناتج: <strong>نيتروبنزين</strong></div>
+          <div class="chem-note">⚡ H₂SO₄ يبرتن HNO₃ لإنتاج الإلكتروفيل NO₂⁺</div>
+        </div>
+        <div class="chem-card cc-cpurple">
+          <div class="cc-header"><div class="cc-icon">💧</div><div class="cc-title">نزع الماء من الكحولات<span>Dehydration</span></div></div>
+          <div class="cc-tag">حفاز — درجة حرارة تتحكم</div>
+          <div class="eq-box">C₂H₅OH<span class="cond">H₂SO₄ / 170°م → ألكين + H₂O</span><span class="cond">H₂SO₄ / 140°م → إيثر + H₂O</span></div>
+          <div class="product-pill">170°م: <strong>إيثيلين</strong> — 140°م: <strong>ثنائي إيثيل إيثر</strong></div>
+          <div class="chem-note">⚡ ركّز على الفرق بين درجتي الحرارة — سؤال متكرر جداً</div>
+        </div>
+        <div class="chem-card cc-corange">
+          <div class="cc-header"><div class="cc-icon">🔥</div><div class="cc-title">الألكلة (فريدل-كرافتس)<span>Alkylation</span></div></div>
+          <div class="cc-tag">إحلال إلكتروفيلي صناعي</div>
+          <div class="eq-box">C₆H₆ + R-Cl<span class="cond">AlCl₃ / H₂SO₄</span>C₆H₅-R + HCl</div>
+          <div class="product-pill">الناتج: <strong>ألكيل بنزين</strong></div>
+          <div class="chem-note">⚡ H₂SO₄ حفاز بديل — الأهم صناعة البوليمرات</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═ GROUPS ═ -->
+    <div class="chem-page" id="chem-groups">
+      <div class="chem-page-header">
+        <h1>المجموعات الوظيفية</h1>
+        <p>الثانوية العامة — أهم ٨ مجموعات وظيفية</p>
+      </div>
+      <div class="tip-banner">
+        <span class="tip-icon">💡</span>
+        <div><strong>الفكرة الأساسية:</strong> المجموعة الوظيفية هي الجزء المسؤول عن خصائص وتفاعلات المركب العضوي. اعرف المجموعة تعرف التفاعل.</div>
+      </div>
+      <div style="overflow-x:auto;border-radius:14px;border:1px solid var(--chem-border)">
+        <table class="fg-table">
+          <thead><tr><th>#</th><th>المجموعة</th><th>الصيغة</th><th>الاسم</th><th>مثال</th><th>أهم خاصية</th></tr></thead>
+          <tbody>
+            <tr><td>١</td><td>هيدروكسيل</td><td><span class="fg-formula">-OH</span></td><td><span class="fg-badge" style="background:rgba(0,210,255,.12);color:var(--cyan);border:1px solid rgba(0,210,255,.25)">كحول</span></td><td><span class="fg-formula">C₂H₅OH</span></td><td>يتأكسد • يتفاعل مع حمض كربوكسيلي</td></tr>
+            <tr><td>٢</td><td>كربوكسيل</td><td><span class="fg-formula">-COOH</span></td><td><span class="fg-badge" style="background:rgba(255,77,77,.12);color:var(--chem-red);border:1px solid rgba(255,77,77,.25)">حمض كربوكسيلي</span></td><td><span class="fg-formula">CH₃COOH</span></td><td>حمضي • يُكوّن إسترات مع الكحولات</td></tr>
+            <tr><td>٣</td><td>كربونيل (ألديهيد)</td><td><span class="fg-formula">-CHO</span></td><td><span class="fg-badge" style="background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.25)">ألديهيد</span></td><td><span class="fg-formula">CH₃CHO</span></td><td>يختزل • يتأكسد إلى حمض كربوكسيلي</td></tr>
+            <tr><td>٤</td><td>كربونيل (كيتون)</td><td><span class="fg-formula">-CO-</span></td><td><span class="fg-badge" style="background:rgba(255,140,0,.12);color:var(--orange-c);border:1px solid rgba(255,140,0,.25)">كيتون</span></td><td><span class="fg-formula">CH₃COCH₃</span></td><td>لا يتأكسد بسهولة — يختلف عن الألديهيد</td></tr>
+            <tr><td>٥</td><td>أمينو</td><td><span class="fg-formula">-NH₂</span></td><td><span class="fg-badge" style="background:rgba(50,220,120,.12);color:var(--chem-green);border:1px solid rgba(50,220,120,.25)">أمين</span></td><td><span class="fg-formula">CH₃NH₂</span></td><td>قاعدي — يتفاعل مع الأحماض</td></tr>
+            <tr><td>٦</td><td>إستر</td><td><span class="fg-formula">-COO-</span></td><td><span class="fg-badge" style="background:rgba(180,80,255,.12);color:var(--purple-c);border:1px solid rgba(180,80,255,.25)">إستر</span></td><td><span class="fg-formula">CH₃COOC₂H₅</span></td><td>رائحة مميزة • يتحلل مائياً</td></tr>
+            <tr><td>٧</td><td>هاليد</td><td><span class="fg-formula">-X (Cl,Br)</span></td><td><span class="fg-badge" style="background:rgba(255,77,77,.12);color:var(--chem-red);border:1px solid rgba(255,77,77,.25)">هاليد ألكيل</span></td><td><span class="fg-formula">CH₃Cl</span></td><td>يتفاعل إحلالاً أو إزالة HX</td></tr>
+            <tr><td>٨</td><td>نيترو</td><td><span class="fg-formula">-NO₂</span></td><td><span class="fg-badge" style="background:rgba(255,215,0,.12);color:var(--gold);border:1px solid rgba(255,215,0,.25)">نيترو</span></td><td><span class="fg-formula">C₆H₅NO₂</span></td><td>يُختزل إلى أمين • مهم في الأصباغ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:18px" class="tip-banner" style="background:linear-gradient(135deg,rgba(255,215,0,.06),rgba(255,140,0,.06));border-color:rgba(255,215,0,.2)">
+        <span class="tip-icon">🎯</span>
+        <div><strong>اختبر نفسك:</strong> ألديهيد vs كيتون — كلاهما C=O، لكن الألديهيد عنده H على الكربون الكربونيلي <span class="fg-formula" style="font-size:.78rem">(-CHO)</span>، بينما الكيتون بين كربونين <span class="fg-formula" style="font-size:.78rem">(-CO-)</span>.</div>
+      </div>
+    </div>
+
+    <!-- ═ ISOMERS ═ -->
+    <div class="chem-page" id="chem-isomers">
+      <div class="chem-page-header">
+        <h1>الأيزوميرات — أسهل طريقة</h1>
+        <p>نفس الصيغة الجزيئية — شكل مختلف = خصائص مختلفة</p>
+      </div>
+      <div class="tip-banner">
+        <span class="tip-icon">🗝</span>
+        <div><strong>القاعدة الذهبية:</strong> الأيزوميرات = نفس عدد الذرات — لكن ترتيبها مختلف. في الثانوية نركز على <strong>٤ أنواع فقط</strong>.</div>
+      </div>
+
+      <div class="iso-section">
+        <h2>١ — أيزوميرية السلسلة (بنية)</h2>
+        <div class="iso-intro">نفس الصيغة الجزيئية، لكن شكل السلسلة الكربونية مختلف — مستقيمة أو متفرعة. السلسلة المتفرعة دائماً نقطة غليانها أقل.</div>
+        <div class="iso-cards">
+          <div class="iso-card" style="border-color:rgba(255,215,0,.3)">
+            <h3 style="color:var(--gold)">بيوتان عادي vs أيزوبيوتان</h3>
+            <p>كلاهما C₄H₁₀ — بس التفرع يغير نقطة الغليان</p>
+            <div class="iso-example">n-Butane:  CH₃-CH₂-CH₂-CH₃
+Isobutane: CH₃-CH(CH₃)-CH₃</div>
+            <div class="iso-tip">🎯 كلما زاد التفرع، قلّت نقطة الغليان</div>
+          </div>
+          <div class="iso-card" style="border-color:rgba(255,215,0,.2)">
+            <h3 style="color:var(--gold)">طريقة الرسم السريع</h3>
+            <p>اكتب C بعدد الكربونات في سطر مستقيم، ثم حرّك كربوناً للتفرع</p>
+            <div class="iso-example">C-C-C-C    (n-butane)
+C-C(-C)-C  (isobutane)</div>
+            <div class="iso-tip">📝 عدد الأيزوميرات لـ C₅ = 3 — لـ C₆ = 5</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="iso-section">
+        <h2>٢ — أيزوميرية الموضع</h2>
+        <div class="iso-intro">نفس السلسلة ونفس المجموعة الوظيفية — لكن موضع الرابطة المزدوجة أو المجموعة مختلف.</div>
+        <div class="iso-cards">
+          <div class="iso-card" style="border-color:rgba(0,210,255,.3)">
+            <h3 style="color:var(--cyan)">بيوتين-1 vs بيوتين-2</h3>
+            <p>كلاهما C₄H₈ — الرابطة المزدوجة في مكان مختلف</p>
+            <div class="iso-example">But-1-ene: CH₂=CH-CH₂-CH₃
+But-2-ene: CH₃-CH=CH-CH₃</div>
+            <div class="iso-tip">🎯 الرقم يحدد موضع الرابطة المزدوجة</div>
+          </div>
+          <div class="iso-card" style="border-color:rgba(0,210,255,.2)">
+            <h3 style="color:var(--cyan)">أيزوميرية موضع الـ OH</h3>
+            <p>بروبانول-1 vs بروبانول-2 — كلاهما C₃H₇OH</p>
+            <div class="iso-example">Propan-1-ol: CH₃CH₂CH₂OH
+Propan-2-ol: CH₃CH(OH)CH₃</div>
+            <div class="iso-tip">📝 موضع المجموعة يغير الخصائص الفيزيائية</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="iso-section">
+        <h2>٣ — أيزوميرية الوظيفة</h2>
+        <div class="iso-intro">نفس الصيغة الجزيئية — لكن المجموعة الوظيفية مختلفة تماماً! ده النوع الأهم في الامتحانات.</div>
+        <div class="iso-cards">
+          <div class="iso-card" style="border-color:rgba(50,220,120,.3)">
+            <h3 style="color:var(--chem-green)">كحول vs إيثر</h3>
+            <p>كلاهما C₂H₆O</p>
+            <div class="iso-example">Ethanol:       CH₃CH₂-OH
+Dimethylether: CH₃-O-CH₃</div>
+            <div class="iso-tip">🎯 الكحول نقطة غليانه أعلى بسبب روابط هيدروجينية</div>
+          </div>
+          <div class="iso-card" style="border-color:rgba(50,220,120,.3)">
+            <h3 style="color:var(--chem-green)">ألديهيد vs كيتون</h3>
+            <p>كلاهما C₃H₆O</p>
+            <div class="iso-example">Propanal: CH₃CH₂CHO
+Acetone:  CH₃-CO-CH₃</div>
+            <div class="iso-tip">📝 سؤال متكرر جداً في الامتحانات</div>
+          </div>
+          <div class="iso-card" style="border-color:rgba(50,220,120,.3)">
+            <h3 style="color:var(--chem-green)">حمض كربوكسيلي vs إستر</h3>
+            <p>كلاهما C₂H₄O₂</p>
+            <div class="iso-example">Acetic acid:    CH₃COOH
+Methyl formate: HCOOCH₃</div>
+            <div class="iso-tip">🎯 الإستر ناتج تفاعل حمض + كحول</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-divider"></div>
+
+      <div class="iso-section">
+        <h2>٤ — الأيزوميرية الهندسية (cis/trans)</h2>
+        <div class="iso-intro">تحدث في الألكينات عندما يكون على كل كربون في الرابطة المزدوجة مجموعتان مختلفتان.</div>
+        <div class="iso-cards">
+          <div class="iso-card" style="border-color:rgba(255,140,0,.3)">
+            <h3 style="color:var(--orange-c)">cis vs trans بيوتين-2</h3>
+            <p>كلاهما CH₃-CH=CH-CH₃ بس ترتيب فراغي مختلف</p>
+            <div class="iso-example">cis:  CH₃ وCH₃ على نفس الجانب
+trans: CH₃ وCH₃ على جانبين معاكسين</div>
+            <div class="iso-tip">🎯 شرط حدوثها: مجموعتان مختلفتان على كل كربون</div>
+          </div>
+          <div class="iso-card" style="border-color:rgba(255,140,0,.2)">
+            <h3 style="color:var(--orange-c)">متى لا تحدث الأيزوميرية الهندسية؟</h3>
+            <p>إذا كان على أي كربون في C=C مجموعتان متشابهتان</p>
+            <div class="iso-example">CH₂=CH-CH₃  (بروبين)
+❌ لا أيزوميرية هندسية
+↑ الكربون الأول عنده H,H</div>
+            <div class="iso-tip">📝 افحص كل كربون في C=C</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /chem-main -->
+</div><!-- /chem-viewer -->
+
+<!-- PLATFORM MODALS -->
+<div class="overlay" id="m-id" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal" style="text-align:center;max-width:420px">
+    <div class="m-head"><div class="m-title">صورة البطاقة</div><button class="m-close" onclick="cm('m-id')">✕</button></div>
+    <img id="m-id-img" style="max-width:100%;border-radius:10px" />
+  </div>
+</div>
+<div class="overlay" id="m-sum" style="display:none" onclick="if(event.target===this)cm('m-sum')">
+  <div class="modal">
+    <div class="m-head"><div class="m-title" id="msm-title">—</div><button class="m-close" onclick="cm('m-sum')">✕</button></div>
+    <div class="m-body" id="msm-body">—</div>
+    <div class="m-foot" id="msm-foot"></div>
+  </div>
+</div>
+<div class="overlay" id="m-addsum" style="display:none" onclick="if(event.target===this)cm('m-addsum')">
+  <div class="modal">
+    <div class="m-head"><div class="m-title">➕ إضافة تلخيص</div><button class="m-close" onclick="cm('m-addsum')">✕</button></div>
+    <div class="fg"><label class="fl">العنوان</label><input class="fi2" id="asm-t" placeholder="عنوان التلخيص" /></div>
+    <div class="fg"><label class="fl">المحتوى</label><textarea class="fta" id="asm-c" placeholder="اكتب التلخيص هنا..." style="height:130px"></textarea></div>
+    <div class="m-foot">
+      <button class="btn btn-ghost" onclick="cm('m-addsum')">إلغاء</button>
+      <button class="btn btn-p" onclick="submitSum()">💾 إرسال للمراجعة</button>
+    </div>
+  </div>
+</div>
+<div class="overlay" id="m-editmsg" style="display:none" onclick="if(event.target===this)cm('m-editmsg')">
+  <div class="modal">
+    <div class="m-head"><div class="m-title">✏️ تعديل الرسالة</div><button class="m-close" onclick="cm('m-editmsg')">✕</button></div>
+    <div class="fg"><textarea class="fta" id="edit-msg-txt"></textarea></div>
+    <div class="m-foot">
+      <button class="btn btn-ghost" onclick="cm('m-editmsg')">إلغاء</button>
+      <button class="btn btn-p" onclick="saveEditMsg()">💾 حفظ</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════
+// CONFIG
+// ═══════════════
+const ADMIN_PASS = 'admin2024';
+const SUBJECTS = [
+  {id:'chem', name:'الكيمياء',          icon:'🧪', cls:'sc1', hasDedicatedView:true,
+   sections:{'علمي علوم':true,'علمي رياضة':false}},
+  {id:'phy',  name:'الفيزياء',          icon:'⚡', cls:'sc2',
+   sections:{'علمي علوم':true,'علمي رياضة':true}},
+  {id:'bio',  name:'الأحياء',           icon:'🧬', cls:'sc3',
+   sections:{'علمي علوم':true,'علمي رياضة':false}},
+  {id:'math', name:'الرياضيات',         icon:'📐', cls:'sc6',
+   sections:{'علمي علوم':false,'علمي رياضة':true}},
+  {id:'eng',  name:'اللغة الإنجليزية', icon:'📘', cls:'sc4',
+   sections:{'علمي علوم':true,'علمي رياضة':true}},
+  {id:'arab', name:'اللغة العربية',    icon:'📖', cls:'sc5',
+   sections:{'علمي علوم':true,'علمي رياضة':true}},
+];
+
+// ═══════════════
+// STATE
+// ═══════════════
+function ld(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}}
+function sv(k,v){localStorage.setItem(k,JSON.stringify(v))}
+let users    = ld('bb4_users',[]);
+let summaries= ld('bb4_sums', buildDefaultSums());
+let messages = ld('bb4_msgs',[]);
+let session  = {user:null};
+let curSubj  = null;
+let regRole  = 'student';
+let editMsgIdx = null;
+
+function buildDefaultSums(){
+  return {
+    chem:[
+      {title:'⚗️ الروابط الكيميائية',content:'الرابطة الأيونية: انتقال إلكترون من فلز → لافلز.\nالرابطة التساهمية: اشتراك إلكترونات بين لافلزين.\nالرابطة الفلزية: تفسر الموصلية والطواعية.',date:'2024-01-10',author:'Brain Boost MA',status:'approved',subjId:'chem'},
+      {title:'🔬 التفاعلات الكيميائية',content:'قانون حفظ الكتلة: Σ كتل المتفاعلات = Σ كتل النواتج.\nأنواع: تحلل | توحد | إحلال | تبادل.',date:'2024-01-15',author:'Brain Boost MA',status:'approved',subjId:'chem'},
+    ],
+    phy:[
+      {title:'🌊 الموجات والصوت',content:'طولية (صوت): اتجاه الاهتزاز = اتجاه الانتشار.\nمستعرضة (ضوء): اتجاه الاهتزاز ⊥ اتجاه الانتشار.',date:'2024-01-08',author:'Brain Boost MA',status:'approved',subjId:'phy'},
+      {title:'⚡ قانون أوم',content:'V = I × R\nتسلسل: R = R1+R2 | توازي: 1/R = 1/R1+1/R2',date:'2024-01-20',author:'Brain Boost MA',status:'approved',subjId:'phy'},
+    ],
+    bio:[
+      {title:'🌿 الخلية',content:'حيوانية: مريكزات ✓ | جدار ✗\nنباتية: جدار سيليلوز ✓ | بلاستيدات ✓',date:'2024-01-12',author:'Brain Boost MA',status:'approved',subjId:'bio'},
+    ],
+    math:[
+      {title:'📐 المثلثات',content:'sin²θ+cos²θ=1\ntanθ=sinθ/cosθ\nقانون الجيب: a/sinA=b/sinB',date:'2024-01-16',author:'Brain Boost MA',status:'approved',subjId:'math'},
+    ],
+    eng:[
+      {title:'📝 Present Tenses',content:'Simple: works. | Continuous: is working.\nPerfect: has worked. | Perf Cont: has been working.',date:'2024-01-11',author:'Brain Boost MA',status:'approved',subjId:'eng'},
+    ],
+    arab:[
+      {title:'📖 التشبيه',content:'أركانه: مشبَّه | مشبَّه به | أداة | وجه الشبه.\nبليغ: بدون أداة ووجه شبه.',date:'2024-01-14',author:'Brain Boost MA',status:'approved',subjId:'arab'},
+    ],
+  };
+}
+
+// ═══════════════
+// HELPERS
+// ═══════════════
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on')}
+function om(id){document.getElementById(id).style.display='flex'}
+function cm(id){document.getElementById(id).style.display='none'}
+function toggleTheme(){document.body.classList.toggle('dark')}
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+// ═══════════════
+// CHEMISTRY VIEWER
+// ═══════════════
+function openChemViewer(){
+  document.getElementById('chem-viewer').classList.add('on');
+  // Reset to first tab
+  showChemPage('h2so4', document.querySelector('.chem-nav'));
+}
+
+function closeChemViewer(){
+  document.getElementById('chem-viewer').classList.remove('on');
+}
+
+function showChemPage(id, btn){
+  document.querySelectorAll('.chem-page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.chem-nav').forEach(n=>n.classList.remove('active'));
+  document.getElementById('chem-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  document.querySelector('.chem-main').scrollTop=0;
+}
+
+// ═══════════════
+// AUTH
+// ═══════════════
+function setRole(role,btn){
+  regRole=role;
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');
+  document.getElementById('r-stu').style.display=role==='student'?'block':'none';
+  document.getElementById('r-tch').style.display=role==='teacher'?'block':'none';
+}
+
+function previewId(inp){
+  if(!inp.files[0])return;
+  const r=new FileReader();
+  r.onload=e=>{const i=document.getElementById('r-id-prev');i.src=e.target.result;i.style.display='block'};
+  r.readAsDataURL(inp.files[0]);
+}
+
+function doRegister(){
+  const name=document.getElementById('r-name').value.trim();
+  const phone=document.getElementById('r-phone').value.trim();
+  const grade=document.getElementById('r-grade')?.value||'';
+  const section=document.getElementById('r-section')?.value||'';
+  const tsubj=document.getElementById('r-tsubj')?.value||'';
+  const idFile=document.getElementById('r-id').files[0];
+  const err=document.getElementById('r-err');err.style.display='none';
+  if(!name){err.textContent='❗ اكتب الاسم';err.style.display='block';return}
+  if(!phone||phone.length<10){err.textContent='❗ رقم الهاتف غلط';err.style.display='block';return}
+  if(regRole==='student'&&(!grade||!section)){err.textContent='❗ اختار الصف والشعبة';err.style.display='block';return}
+  if(regRole==='teacher'&&!tsubj){err.textContent='❗ اختار المادة';err.style.display='block';return}
+  if(!idFile){err.textContent='❗ ارفع صورة البطاقة';err.style.display='block';return}
+  if(users.find(u=>u.name===name&&u.phone===phone)){err.textContent='❗ الحساب موجود بالفعل';err.style.display='block';return}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    users.push({id:Date.now(),name,phone,role:regRole,status:'pending',grade:regRole==='student'?grade:'—',section:regRole==='student'?section:'—',tsubj:regRole==='teacher'?tsubj:'—',idImg:e.target.result,joinDate:new Date().toLocaleDateString('ar-EG')});
+    sv('bb4_users',users);document.getElementById('reg-ok').style.display='block';
+  };
+  reader.readAsDataURL(idFile);
+}
+
+function doLogin(){
+  const name=document.getElementById('l-name').value.trim();
+  const phone=document.getElementById('l-phone').value.trim();
+  const err=document.getElementById('l-err');
+  const user=users.find(u=>u.name===name&&u.phone===phone);
+  if(!user||user.status!=='approved'){err.style.display='block';return}
+  err.style.display='none';session.user=user;launchApp();showScreen('sc-app');
+}
+
+function doLogout(){if(!confirm('هتخرج؟'))return;session.user=null;showScreen('sc-welcome')}
+
+// ═══════════════
+// APP
+// ═══════════════
+function launchApp(){
+  const u=session.user;
+  document.getElementById('hdr-name').textContent=u.name;
+  document.getElementById('hdr-role').textContent=u.role==='teacher'?'مدرس':'طالب';
+  document.getElementById('sb-name').textContent=u.name;
+  document.getElementById('sb-info').textContent=u.role==='teacher'?`👩‍🏫 ${u.tsubj}`:`👨‍🎓 ${u.grade} — ${u.section}`;
+  document.getElementById('home-hello').textContent=`أهلاً ${u.name} 👋`;
+  document.getElementById('btn-add-sum').style.display=u.role==='teacher'?'inline-flex':'none';
+  buildSubjGrids();updateStats();renderChat();showPage('home');
+}
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.getElementById('page-'+id).classList.add('on');
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  const labels={home:'الرئيسية',subjects:'المواد',forum:'المنتدى',contact:'التواصل'};
+  document.querySelectorAll('.nav').forEach(n=>{if(n.textContent.includes(labels[id]))n.classList.add('on')});
+}
+
+function updateStats(){
+  let t=0;SUBJECTS.forEach(s=>{t+=(summaries[s.id]||[]).filter(x=>x.status==='approved').length});
+  document.getElementById('st-sums').textContent=t;
+  document.getElementById('st-msgs').textContent=messages.length;
+}
+
+// ═══════════════
+// SUBJECTS — KEY CHANGE: chem opens viewer
+// ═══════════════
+function getVisibleSubjects(){
+  const u=session.user;
+  if(!u||u.role==='teacher')return SUBJECTS;
+  return SUBJECTS.filter(s=>s.sections[u.section]!==false);
+}
+
+function subjCardHTML(s){
+  const cnt=(summaries[s.id]||[]).filter(x=>x.status==='approved').length;
+  // Chemistry card gets a special indicator
+  const chemBadge = s.id==='chem' ? `<div style="font-size:.65rem;background:rgba(255,215,0,.25);color:#FFD700;padding:2px 8px;border-radius:10px;margin-top:5px;display:inline-block">📖 مراجعة شاملة</div>` : '';
+  return `<button class="subj-card ${s.cls}" onclick="openSubj('${s.id}')">
+    <span class="sic">${s.icon}</span>
+    <div class="snm">${s.name}</div>
+    <div class="scnt">${cnt} تلخيص</div>
+    ${chemBadge}
+  </button>`;
+}
+
+function buildSubjGrids(){
+  const h=getVisibleSubjects().map(subjCardHTML).join('');
+  document.getElementById('home-grid').innerHTML=h;
+  document.getElementById('subj-grid').innerHTML=h;
+}
+
+function openSubj(id){
+  const s=SUBJECTS.find(x=>x.id===id);
+  // If chemistry → open the dedicated viewer
+  if(id==='chem'){
+    openChemViewer();
+    return;
+  }
+  // Otherwise → normal subject detail
+  curSubj=id;
+  document.getElementById('sd-title').textContent=s.icon+' '+s.name;
+  document.getElementById('sv-list').style.display='none';
+  document.getElementById('sv-detail').style.display='block';
+  renderSumList();showPage('subjects');
+}
+
+function backSubjs(){
+  document.getElementById('sv-list').style.display='block';
+  document.getElementById('sv-detail').style.display='none';
+  curSubj=null;
+}
+
+// ═══════════════
+// SUMMARIES
+// ═══════════════
+function renderSumList(){
+  const list=(summaries[curSubj]||[]).filter(x=>x.status==='approved');
+  const s=SUBJECTS.find(x=>x.id===curSubj);
+  document.getElementById('sd-sub').textContent=`${list.length} تلخيص متاح`;
+  const el=document.getElementById('sum-list-el');
+  if(!list.length){el.innerHTML=`<div class="empty"><div class="empty-ic">📭</div><div>مفيش تلخيصات لسه</div></div>`;return}
+  el.innerHTML=`<div class="sum-list">${list.map((x,i)=>`
+    <div class="sum-item">
+      <div class="sum-dot">${s.icon}</div>
+      <div class="sum-info"><div class="sum-ttl">${x.title}</div><div class="sum-meta">📅 ${x.date} • ✍️ ${x.author}</div></div>
+      <div class="sum-acts">
+        <button class="btn btn-sm btn-ghost" onclick="viewSum('${curSubj}',${i})">عرض</button>
+        ${session.user.role==='teacher'?`<button class="btn btn-sm btn-red" onclick="deleteSum('${curSubj}',${i})">🗑️</button>`:''}
+      </div>
+    </div>`).join('')}</div>`;
+}
+
+function viewSum(subj,idx){
+  const list=(summaries[subj]||[]).filter(x=>x.status==='approved');const s=list[idx];
+  document.getElementById('msm-title').textContent=s.title;document.getElementById('msm-body').textContent=s.content;
+  document.getElementById('msm-foot').innerHTML=session.user.role==='teacher'
+    ?`<button class="btn btn-red" onclick="deleteSum('${subj}',${idx});cm('m-sum')">🗑️ حذف</button><button class="btn btn-ghost" onclick="cm('m-sum')">إغلاق</button>`
+    :`<button class="btn btn-ghost" onclick="cm('m-sum')">إغلاق</button>`;
+  om('m-sum');
+}
+
+function deleteSum(subj,idx){
+  if(!confirm('هتحذف التلخيص؟'))return;
+  const list=(summaries[subj]||[]).filter(x=>x.status==='approved');
+  const target=list[idx];summaries[subj]=summaries[subj].filter(x=>x!==target);
+  sv('bb4_sums',summaries);renderSumList();updateStats();buildSubjGrids();
+}
+
+function openAddSum(){document.getElementById('asm-t').value='';document.getElementById('asm-c').value='';om('m-addsum')}
+
+function submitSum(){
+  const t=document.getElementById('asm-t').value.trim();const c=document.getElementById('asm-c').value.trim();
+  if(!t||!c){alert('اكتب العنوان والمحتوى');return}
+  if(!summaries[curSubj])summaries[curSubj]=[];
+  summaries[curSubj].push({title:t,content:c,date:new Date().toLocaleDateString('ar-EG'),author:session.user.name,status:'pending',subjId:curSubj});
+  sv('bb4_sums',summaries);cm('m-addsum');alert('✅ التلخيص اتبعت للمراجعة.');
+}
+
+// ═══════════════
+// FORUM
+// ═══════════════
+function renderChat(){
+  const area=document.getElementById('chat-area');
+  if(!messages.length){area.innerHTML=`<div style="text-align:center;color:var(--txt2);padding:30px;font-size:.85rem">ابدأ بأول سؤال ✨</div>`;return}
+  area.innerHTML=messages.map((m,i)=>{
+    const isMe=session.user&&m.userId===session.user.id;
+    const isTch=m.role==='teacher';
+    return `<div class="msg-row ${isTch?'teacher':'student'}">
+      <div class="msg-av">${isTch?'👩‍🏫':'👨‍🎓'}</div>
+      <div class="msg-body">
+        <div class="msg-name">${m.name} ${isTch?'<span class="teacher-tag">مدرس</span>':''} · ${m.time}${m.edited?' <span style="font-size:.6rem;opacity:.5">(معدّل)</span>':''}</div>
+        <div class="msg-bubble">${esc(m.text)}</div>
+        ${isMe?`<div class="msg-acts"><button class="msg-act" onclick="startEdit(${i})">✏️</button><button class="msg-act" onclick="delMsg(${i})">🗑️</button></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  area.scrollTop=area.scrollHeight;
+}
+
+function sendMsg(){
+  const u=session.user;if(!u)return;
+  const inp=document.getElementById('chat-inp');const text=inp.value.trim();if(!text)return;
+  messages.push({id:Date.now(),userId:u.id,name:u.name,role:u.role,text,time:new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})});
+  inp.value='';sv('bb4_msgs',messages);renderChat();updateStats();
+}
+
+function startEdit(i){editMsgIdx=i;document.getElementById('edit-msg-txt').value=messages[i].text;om('m-editmsg')}
+
+function saveEditMsg(){
+  const t=document.getElementById('edit-msg-txt').value.trim();if(!t)return;
+  messages[editMsgIdx].text=t;messages[editMsgIdx].edited=true;
+  sv('bb4_msgs',messages);cm('m-editmsg');renderChat();
+}
+
+function delMsg(i){
+  if(!confirm('هتحذف الرسالة؟'))return;
+  messages.splice(i,1);sv('bb4_msgs',messages);renderChat();updateStats();
+}
+
+// ═══════════════
+// ADMIN
+// ═══════════════
+function doAdminLogin(){
+  const p=document.getElementById('adm-pass').value;const e=document.getElementById('adm-err');
+  if(p!==ADMIN_PASS){e.style.display='block';return}
+  e.style.display='none';showScreen('sc-admin');
+  renderRegList();renderAllUsers();renderPendingSums();renderForumAdm();
+}
+
+function openAdminTab(id,btn){
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('atab-'+id).classList.add('on');
+  document.querySelectorAll('.atab-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+}
+
+function renderRegList(){
+  const pending=users.filter(u=>u.status==='pending');
+  document.getElementById('nb-reg').textContent=pending.length;
+  const el=document.getElementById('reg-list');
+  if(!pending.length){el.innerHTML=`<div class="empty"><div class="empty-ic">✅</div><div>مفيش طلبات معلقة</div></div>`;return}
+  el.innerHTML=pending.map(u=>`
+    <div class="pcard">
+      <img class="id-thumb" src="${u.idImg}" onclick="viewID(${u.id})" />
+      <div class="pcard-info">
+        <div class="pcard-name">${u.name} <span class="bdg bdg-pending">⏳ معلق</span></div>
+        <div class="pcard-meta">${u.role==='teacher'?'👩‍🏫':'👨‍🎓'} | 📱 ${u.phone} | ${u.role==='student'?`${u.grade} — ${u.section}`:`مادة: ${u.tsubj}`} | 📅 ${u.joinDate}</div>
+      </div>
+      <div class="pcard-acts">
+        <button class="btn btn-sm btn-green" onclick="approveUser(${u.id})">✅ قبول</button>
+        <button class="btn btn-sm btn-red" onclick="rejectUser(${u.id})">❌ رفض</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderAllUsers(){
+  const el=document.getElementById('all-list');
+  if(!users.length){el.innerHTML=`<div class="empty"><div class="empty-ic">👥</div><div>مفيش مستخدمين</div></div>`;return}
+  el.innerHTML=`<div style="overflow-x:auto"><table class="tbl">
+    <thead><tr><th>الاسم</th><th>الدور</th><th>الهاتف</th><th>الصف/المادة</th><th>الشعبة</th><th>الحالة</th><th>البطاقة</th><th>إجراء</th></tr></thead>
+    <tbody>${users.map(u=>`<tr>
+      <td style="font-weight:800">${u.name}</td><td>${u.role==='teacher'?'👩‍🏫':'👨‍🎓'}</td>
+      <td style="direction:ltr">${u.phone}</td><td>${u.role==='student'?u.grade:u.tsubj}</td>
+      <td>${u.role==='student'?u.section:'—'}</td>
+      <td><span class="bdg bdg-${u.status}">${u.status==='pending'?'⏳ معلق':u.status==='approved'?'✅ مقبول':'❌ مرفوض'}</span></td>
+      <td><img class="id-thumb" src="${u.idImg}" onclick="viewID(${u.id})" /></td>
+      <td><div style="display:flex;gap:4px;flex-wrap:wrap">
+        ${u.status!=='approved'?`<button class="btn btn-sm btn-green" onclick="approveUser(${u.id})">قبول</button>`:''}
+        ${u.status!=='rejected'?`<button class="btn btn-sm btn-red" onclick="rejectUser(${u.id})">رفض</button>`:''}
+        <button class="btn btn-sm" style="background:#fee2e2;color:#991b1b" onclick="deleteUser(${u.id})">🗑️</button>
+      </div></td>
+    </tr>`).join('')}</tbody>
+  </table></div>`;
+}
+
+function approveUser(id){users=users.map(u=>u.id===id?{...u,status:'approved'}:u);sv('bb4_users',users);renderRegList();renderAllUsers()}
+function rejectUser(id){if(!confirm('هترفض؟'))return;users=users.map(u=>u.id===id?{...u,status:'rejected'}:u);sv('bb4_users',users);renderRegList();renderAllUsers()}
+function deleteUser(id){if(!confirm('هتحذف نهائياً؟'))return;users=users.filter(u=>u.id!==id);sv('bb4_users',users);renderRegList();renderAllUsers()}
+function viewID(id){const u=users.find(x=>x.id===id);if(!u)return;document.getElementById('m-id-img').src=u.idImg;om('m-id')}
+
+function renderPendingSums(){
+  const pending=[];
+  SUBJECTS.forEach(s=>{(summaries[s.id]||[]).filter(x=>x.status==='pending').forEach(x=>pending.push({...x,sid:s.id,sname:s.name}))});
+  document.getElementById('nb-sums').textContent=pending.length;
+  const el=document.getElementById('psums-list');
+  if(!pending.length){el.innerHTML=`<div class="empty"><div class="empty-ic">✅</div><div>مفيش تلخيصات معلقة</div></div>`;return}
+  el.innerHTML=pending.map(x=>`
+    <div class="pcard" style="flex-direction:column;align-items:flex-start;gap:8px">
+      <div style="display:flex;align-items:flex-start;gap:12px;width:100%">
+        <div style="flex:1"><div style="font-weight:800;margin-bottom:3px">${x.title} <span class="bdg bdg-pending">⏳</span></div><div style="font-size:.75rem;color:var(--txt2)">📚 ${x.sname} | ✍️ ${x.author}</div></div>
+        <div style="display:flex;gap:5px">
+          <button class="btn btn-sm btn-green" onclick="approveSum('${x.sid}','${x.title}')">✅</button>
+          <button class="btn btn-sm btn-red" onclick="rejectSum('${x.sid}','${x.title}')">❌</button>
+        </div>
+      </div>
+      <div style="font-size:.8rem;color:var(--txt2);white-space:pre-wrap;max-height:60px;overflow:hidden;width:100%;background:var(--surf2);padding:9px;border-radius:8px">${x.content}</div>
+    </div>`).join('');
+}
+
+function approveSum(sid,title){summaries[sid]=summaries[sid].map(x=>x.title===title&&x.status==='pending'?{...x,status:'approved'}:x);sv('bb4_sums',summaries);renderPendingSums()}
+function rejectSum(sid,title){if(!confirm('هترفض؟'))return;summaries[sid]=summaries[sid].filter(x=>!(x.title===title&&x.status==='pending'));sv('bb4_sums',summaries);renderPendingSums()}
+
+function renderForumAdm(){
+  const el=document.getElementById('fadm-list');
+  if(!messages.length){el.innerHTML=`<div class="empty"><div class="empty-ic">💬</div><div>مفيش رسائل</div></div>`;return}
+  el.innerHTML=messages.map((m,i)=>`
+    <div style="display:flex;align-items:center;gap:11px;padding:11px 14px;background:var(--surf);border:1.5px solid var(--bdr);border-radius:11px;margin-bottom:8px">
+      <span>${m.role==='teacher'?'👩‍🏫':'👨‍🎓'}</span>
+      <div style="flex:1"><div style="font-weight:800;font-size:.82rem">${m.name} · ${m.time}</div><div style="font-size:.85rem;color:var(--txt2)">${esc(m.text)}</div></div>
+      <button class="btn btn-sm btn-red" onclick="admDelMsg(${i})">🗑️</button>
+    </div>`).join('');
+}
+
+function admDelMsg(i){if(!confirm('هتحذف؟'))return;messages.splice(i,1);sv('bb4_msgs',messages);renderForumAdm()}
+</script>
+</body>
+</html>
